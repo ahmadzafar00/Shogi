@@ -1,4 +1,4 @@
-#include"Shogi.h"
+#include "Shogi.h"
 sf::Texture texture[30];
 
 
