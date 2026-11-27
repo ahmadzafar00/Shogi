@@ -8,7 +8,7 @@
 
     //Sente , GOTE
 struct Shogi{
-    char BOARD[MAX_TILES][MAX_TILES];
+    char BOARD[MAX_TILES][MAX_TILES + 2];
    
     char Current_Player = 'S';
     int score1;
@@ -45,7 +45,7 @@ void load_Windows(Shogi *sh){
 
                 if(key->button == sf::Mouse::Button::Left){
 
-                    int x1 = (key->position.x / TILES_SIZE) - 1;
+                    int x1 = (key->position.x / TILES_SIZE);
                     int y1 = key->position.y / TILES_SIZE;
                     Check_IF_Piece_Player(sh ,x1 , y1);
                 }
@@ -79,7 +79,7 @@ void load_Windows(Shogi *sh){
           
             for(int x_axis = 0 ; x_axis < MAX_TILES ; x_axis++){
 
-                for(int y_axis = 0 ; y_axis < MAX_TILES ; y_axis++){
+                for(int y_axis = 0 ; y_axis < MAX_TILES + 2 ; y_axis++){
 
             
                     int index = Texture_Index(sh->BOARD[x_axis][y_axis]);
@@ -90,7 +90,7 @@ void load_Windows(Shogi *sh){
                         cout << "Something Went Wrong. :( " << endl;
                         return;
                     }   
-                        int x_Position = y_axis + 1;
+                        int x_Position = y_axis ;
                         int y_Position = x_axis;
                         sf::Sprite sprite(texture[index]);
                         sprite.setPosition({float(x_Position *TILES_SIZE) , float(y_Position * TILES_SIZE) });
@@ -107,24 +107,24 @@ void load_Windows(Shogi *sh){
 
 void Initial_Board(Shogi *S){
 
-    const char BOARD[MAX_TILES][MAX_TILES] = 
+    const char BOARD[MAX_TILES][MAX_TILES + 2] = 
     {  
-        {  'L' , 'N' , 'S' , 'G' , 'K' , 'G' , 'S' , 'N' , 'L'  },
-        {  ' ' , 'R' , ' ' , ' ' , ' ' , ' ' , ' ' , 'B' , ' '  },
-        {  'P' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P'  },
-        {  ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' '  },
-        {  ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' '  },
-        {  ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' '  },
-        {  'p' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p'  },
-        {  ' ' , 'b' , ' ' , ' ' , ' ' , ' ' , ' ' , 'r' , ' '  },
-        {  'l' , 'n' , 's' , 'g' , 'k' , 'g' , 's' , 'n' , 'l'  },
+        {  ' ' , 'L' , 'N' , 'S' , 'G' , 'K' , 'G' , 'S' , 'N' , 'L' , ' ' },
+        {  ' ' , ' ' , 'R' , ' ' , ' ' , ' ' , ' ' , ' ' , 'B' , ' ' , ' ' },
+        {  ' ' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P' , 'P' , ' ' },
+        {  ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' },
+        {  ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' },
+        {  ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' , ' ' },
+        {  ' ' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p' , 'p' , ' ' },
+        {  ' ' , ' ' , 'b' , ' ' , ' ' , ' ' , ' ' , ' ' , 'r' , ' ' , ' ' },
+        {  ' ' , 'l' , 'n' , 's' , 'g' , 'k' , 'g' , 's' , 'n' , 'l' , ' ' },
     };
 
     for(int i = 0 ; i < MAX_TILES ; i++){
-        for(int j = 0 ; j < MAX_TILES ; j++){
+        for(int j = 0 ; j < MAX_TILES + 2; j++){
             S->BOARD[i][j] = BOARD[i][j];
         }
-    }
+    } 
 
 }
 
