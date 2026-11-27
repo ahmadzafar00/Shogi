@@ -1,39 +1,21 @@
 #include"Shogi.h"
+sf::Texture texture[30];
+
 
 void load_Textures(){
 
-    texture[0].loadFromFile("Pieces/0FU.png");
-    texture[1].loadFromFile("Pieces/0GI.png");
-    texture[2].loadFromFile("Pieces/0GY.png");
-    texture[3].loadFromFile("Pieces/0HI.png");
-    texture[4].loadFromFile("Pieces/0KA.png");
-    texture[5].loadFromFile("Pieces/0KE.png");
-    texture[6].loadFromFile("Pieces/0KI.png");
-    texture[7].loadFromFile("Pieces/0KY.png");
-    texture[8].loadFromFile("Pieces/0NG.png");
-    texture[9].loadFromFile("Pieces/0NK.png");
-    texture[10].loadFromFile("Pieces/0NY.png");
-    texture[11].loadFromFile("Pieces/0OU.png");
-    texture[12].loadFromFile("Pieces/0RY.png");
-    texture[13].loadFromFile("Pieces/0TO.png");
-    texture[14].loadFromFile("Pieces/0UM.png");
-    texture[15].loadFromFile("Pieces/1FU.png");
-    texture[16].loadFromFile("Pieces/1GI.png");
-    texture[17].loadFromFile("Pieces/1GY.png");
-    texture[18].loadFromFile("Pieces/1HI.png");
-    texture[19].loadFromFile("Pieces/1KA.png");
-    texture[20].loadFromFile("Pieces/1KE.png");
-    texture[21].loadFromFile("Pieces/1KI.png");
-    texture[22].loadFromFile("Pieces/1KY.png");
-    texture[23].loadFromFile("Pieces/1NG.png");
-    texture[24].loadFromFile("Pieces/1NK.png");
-    texture[25].loadFromFile("Pieces/1NY.png");
-    texture[26].loadFromFile("Pieces/1OU.png");
-    texture[27].loadFromFile("Pieces/1RY.png");
-    texture[28].loadFromFile("Pieces/1TO.png");
-    texture[29].loadFromFile("Pieces/1UM.png");
- 
-    
+    const string name[] = {"FU" , "GI" , "GY" , "HI" , "KA" , "KE" , "KI" , "KY" , "NG" , "NK" , "NY" , "OU" , "RY" , "TO" , "UM"};
+
+    for(int i = 0 ; i < 15 ; i++){
+
+        string S = "Pieces/0" + name[i] + ".png";
+        string G = "Pieces/1" + name[i] + ".png";
+
+        if(!texture[i].loadFromFile(S)) cout << "Failed To Load Picture " << S << endl;  
+        if(!texture[i+15].loadFromFile(G)) cout << "Failed To Load Picture " << S << endl;  
+    }
+
+
     
     return;
 }

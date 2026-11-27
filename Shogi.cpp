@@ -2,7 +2,7 @@
 #include "Shogi.h"
 #include "Texture.cpp"
 
-using namespace std;
+
     const int MAX_TILES = 9;
     const int TILES_SIZE = 70.f;
 
