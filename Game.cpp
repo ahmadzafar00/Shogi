@@ -1,7 +1,7 @@
 
 #include"Shogi.cpp"
 
-
+//Joined
 int main(){
     Shogi shogi = {};
     int choice;
