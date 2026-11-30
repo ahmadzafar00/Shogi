@@ -21,4 +21,6 @@ Movement Validation:
 - Prevents moving onto a square occupied by the same player's piece by changing the selection to the piece clicked upon.
 - Checks whether the movement follows the selected piece's rules.
 - Checks for blocking pieces in the path of the Lance, Rook, and Bishop by using pathclear function.
+
+
 Contributer Hadi...
