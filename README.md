@@ -6,14 +6,14 @@ I have made the visual BOARD in SFML 3 using simple square shape and printing th
 Piece Movement
 
 I have Implemented the basic movement logic for all eight Shogi pieces:
-Pawn: Moves one square forward.
-Lance: Moves any number of squares forward if the path is clear.
-Knight: Moves two squares forward and one square sideways and it can jump over other pieces.
-Silver General: Moves one square diagonally or one square forward.
-Gold General: Moves one square forward, sideways, or diagonally forward and one square backward but it cant move diagonally backward. 
-King: Moves one square in any direction.
-Rook: Moves any number of squares horizontally or vertically if the path is clear.
-Bishop: Moves any number of squares diagonally if the path is clear.
+- Pawn: Moves one square forward.
+- Lance: Moves any number of squares forward if the path is clear.
+- Knight: Moves two squares forward and one square sideways and it can jump over other pieces.
+- Silver General: Moves one square diagonally or one square forward.
+- Gold General: Moves one square forward, sideways, or diagonally forward and one square backward but it cant move diagonally backward. 
+- King: Moves one square in any direction.
+- Rook: Moves any number of squares horizontally or vertically if the path is clear.
+- Bishop: Moves any number of squares diagonally if the path is clear.
 
 Movement Validation:
 Checks whether the selected piece belongs to the current player.
