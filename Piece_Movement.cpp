@@ -46,7 +46,6 @@ bool validkingmove(char piece, int r1, int c1, int r2, int c2) {
 	int dr = r2 - r1;
 	int dc = c2 - c1;
 	return(dr >= -1 && (dr <= 1 && dc >= -1) && (dc <= 1 && (dr != 0 || dc != 0)));
-	return false;
 }
 
 bool validlancemove(char piece, int r1, int c1, int r2, int c2) {
@@ -85,7 +84,6 @@ bool validrookmove(char piece, int r1, int c1, int r2, int c2) {
 	int dr = r2 - r1;
 	int dc = c2 - c1;
 	return((dr != 0 && dc == 0) || (dr == 0 && dc != 0));
-	return false;
 }
 
 bool validbishopmove(char piece, int r1, int c1, int r2, int c2) {

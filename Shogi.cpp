@@ -38,7 +38,7 @@ void load_Windows(Shogi* sh) {
 
                     int x1 = (key->position.x / TILES_SIZE) - 1;
                     int y1 = key->position.y / TILES_SIZE;
-                    Check_IF_Piece_Player(sh, x1, y1);
+                    Check_IF_Piece_Player(sh, y1, x1);
                 }
             }
 
@@ -121,15 +121,15 @@ void Initial_Board(Shogi* S) {
 
 void Check_IF_Piece_Player(Shogi* s, int r, int c) {
     if (r < 0 || r >= MAX_TILES || c < 0 || c >= MAX_TILES) return;
-    cout << r << " " << c << s->BOARD[c][r] << endl;
-    if (s->BOARD[c][r] == ' ') {
-        boardclick(s, c, r);
+    cout << r << " " << c << s->BOARD[r][c] << endl;
+    if (s->BOARD[r][c] == ' ') {
+        boardclick(s, r, c);
         return;
     }
     if (s->Current_Player == 'S') {
-        if (s->BOARD[c][r] > 'a' - 1 && s->BOARD[c][r] < 'z' + 1) {
+        if (s->BOARD[r][c] > 'a' - 1 && s->BOARD[r][c] < 'z' + 1) {
             cout << "Correct Player Chose Correct Piece." << endl;
         }
     }
-    boardclick(s, c, r);
+    boardclick(s, r, c);
 }
