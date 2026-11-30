@@ -16,9 +16,9 @@ I have Implemented the basic movement logic for all eight Shogi pieces:
 - Bishop: Moves any number of squares diagonally if the path is clear.
 
 Movement Validation:
-Checks whether the selected piece belongs to the current player.
-Prevents moving outside the board and doesnt select empty spaces outside the board.
-Prevents moving onto a square occupied by the same player's piece by changing the selection to the piece clicked upon.
-Checks whether the movement follows the selected piece's rules.
-Checks for blocking pieces in the path of the Lance, Rook, and Bishop by using pathclear function.
+- Checks whether the selected piece belongs to the current player.
+- Prevents moving outside the board and doesnt select empty spaces outside the board.
+- Prevents moving onto a square occupied by the same player's piece by changing the selection to the piece clicked upon.
+- Checks whether the movement follows the selected piece's rules.
+- Checks for blocking pieces in the path of the Lance, Rook, and Bishop by using pathclear function.
 Contributer Hadi...
