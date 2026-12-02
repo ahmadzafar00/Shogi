@@ -45,6 +45,7 @@ bool validpawnmove(char piece, int r1, int c1, int r2, int c2) {
 bool validkingmove(char piece, int r1, int c1, int r2, int c2) {
 	int dr = r2 - r1;
 	int dc = c2 - c1;
+	
 	return(dr >= -1 && (dr <= 1 && dc >= -1) && (dc <= 1 && (dr != 0 || dc != 0)));
 }
 
