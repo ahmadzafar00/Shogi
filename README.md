@@ -24,3 +24,10 @@ Movement Validation:
 
 
 Contributer Hadi...
+
+
+Captured Pieces:
+- Captured Pieces are not displayed on either sides of the board one is for Sente and other is for Gote.
+
+
+Contrubuter Hadi :3
