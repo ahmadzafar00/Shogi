@@ -92,16 +92,7 @@ bool validbishopmove(char piece, int r1, int c1, int r2, int c2) {
 	return ((dr != 0 && dc != 0) && (dr == dc || dr == -dc));
 }
 
-
-
-bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
-	if (r1 < 0 || r1 >= MAX_TILES || c1 < 0 || c1 >= MAX_TILES) return false;
-	if (r2 < 0 || r2 >= MAX_TILES || c2 < 0 || c2 >= MAX_TILES) return false;
-	if (r1 == r2 && c1 == c2) return false;
-	char start = sh->BOARD[r1][c1];
-	char target = sh->BOARD[r2][c2];
-	if (!currentplayer(sh->Current_Player, start)) return false;
-	if (currentplayer(sh->Current_Player, target)) return false;
+bool piecereach(const Shogi* sh, char start, int r1, int c1, int r2, int c2) {
 	switch (start) {
 	case 'p': {
 	case 'P':
@@ -113,7 +104,9 @@ bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
 	}
 	case 'l': {
 	case 'L':
-		if (validlancemove(start, r1, c1, r2, c2)) return pathclear(sh, r1, c1, r2, c2);
+		if (validlancemove(start, r1, c1, r2, c2)) {
+			return pathclear(sh, r1, c1, r2, c2);
+		}
 		break;
 	}
 	case 'n': {
@@ -130,18 +123,73 @@ bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
 	}
 	case 'r': {
 	case 'R':
-		if (validrookmove(start, r1, c1, r2, c2)) return pathclear(sh, r1, c1, r2, c2);
+		if (validrookmove(start, r1, c1, r2, c2)) {
+			return pathclear(sh, r1, c1, r2, c2);
+		}
 		break;
-	}
 	case 'b': {
 	case 'B':
-		if (validbishopmove(start, r1, c1, r2, c2)) return pathclear(sh, r1, c1, r2, c2);
+		if (validbishopmove(start, r1, c1, r2, c2)) {
+			return pathclear(sh, r1, c1, r2, c2);
+		}
 		break;
+	}
 	}
 	default:
 		break;
 	}
 	return false;
+}
+
+bool kingincheck(const Shogi* sh, char player) {
+	char myking = (player == 'S') ? 'k' : 'K';
+	char opponent = (player == 'S') ? 'G' : 'S';
+	int kingR = -1;
+	int kingC = -1;
+	for (int r = 0;r < MAX_TILES;r++) {
+		for (int c = 0;c < MAX_TILES;c++) {
+			if (sh->BOARD[r][c] == myking) {
+				kingR = r;
+				kingC = c;
+				break;
+			}
+		}
+		if (kingR != -1)
+			break;
+	}
+	if (kingR == -1)
+		return false;
+	for (int r = 0;r < MAX_TILES;r++) {
+		for (int c = 0;c < MAX_TILES;c++) {
+			char piece = sh->BOARD[r][c];
+			if (currentplayer(opponent, piece)) {
+				if (piecereach(sh, piece, r, c, kingR, kingC)) {
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
+	if (r1 < 0 || r1 >= MAX_TILES || c1 < 0 || c1 >= MAX_TILES) return false;
+	if (r2 < 0 || r2 >= MAX_TILES || c2 < 0 || c2 >= MAX_TILES) return false;
+	if (r1 == r2 && c1 == c2) return false;
+	char start = sh->BOARD[r1][c1];
+	char target = sh->BOARD[r2][c2];
+	if (!currentplayer(sh->Current_Player, start)) return false;
+	if (currentplayer(sh->Current_Player, target)) return false;
+	if (!piecereach(sh, start, r1, c1, r2, c2)) return false;
+
+	Shogi temp = *sh;
+	temp.BOARD[r2][c2] = temp.BOARD[r1][c1];
+	temp.BOARD[r1][c1] = ' ';
+	if (kingincheck(&temp, sh->Current_Player)) {
+		cout << "King is in check (Learn to play dumbahh)" << endl;
+		return false;
+	}
+	return true;
 }
 
 int gethandIndex(char piece) {
@@ -171,12 +219,13 @@ int gethandIndex(char piece) {
 void boardclick(Shogi* sh, int r, int c) {
 	if (r < 0 || r >= MAX_TILES || c < 0 || c >= MAX_TILES) return;
 	char selectedpiece = sh->BOARD[r][c];
-	if (!sh->selectel)
+	if (!sh->selectel){
 		if (currentplayer(sh->Current_Player, selectedpiece)) {
 			sh->selectrow = r;
 			sh->selectcol = c;
 			sh->selectel = true;
 			cout << "Piece Has been selected at " << r << "," << c << endl;
+		}
 			return;
 		}
 	if (currentplayer(sh->Current_Player, selectedpiece)) {
@@ -189,7 +238,7 @@ void boardclick(Shogi* sh, int r, int c) {
 		char capturedpiece = sh->BOARD[r][c];
 		if (capturedpiece != ' ') {
 			int id = gethandIndex(capturedpiece);
-			if (id != 1) {
+			if (id != -1) {
 				if (sh->Current_Player == 'S') {
 					sh->sentehand[id]++;
 				}
