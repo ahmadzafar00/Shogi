@@ -22,12 +22,15 @@ struct Shogi {
     char BOARD[MAX_TILES][MAX_TILES + 2];
 
     char Current_Player = 'S';
-    int score1;
-    int score2;
-    bool over;
+    int score1 = 0;
+    int score2 = 0;
+    bool over = false;
     bool selectel = false;
     int selectrow = -1;
     int selectcol = -1;
+
+    int sentehand[7] = { 0 };
+    int gotehand[7] = { 0 };
 };
 
 bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2);

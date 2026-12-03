@@ -21,6 +21,8 @@ void load_Windows(Shogi* sh) {
     sf::RectangleShape square({ TILES_SIZE , TILES_SIZE });
     square.setOutlineThickness(-1.f);
 
+    sf::Font font("C:\\Windows\\Fonts\\arial.ttf");
+
     while (window.isOpen()) {
 
         while (const optional event = window.pollEvent()) {
@@ -66,6 +68,12 @@ void load_Windows(Shogi* sh) {
 
             }
         }
+        sf::RectangleShape borderline({ 4.f,float(MAX_TILES * TILES_SIZE) });
+        borderline.setFillColor(sf::Color(220, 180, 110));
+        borderline.setPosition({ float(TILES_SIZE) - 2.f,0.f });
+        window.draw(borderline);
+        borderline.setPosition({ float((MAX_TILES + 1) * TILES_SIZE) - 2.f,0.f });
+        window.draw(borderline);
 
 
         for (int x_axis = 0; x_axis < MAX_TILES; x_axis++) {
@@ -89,6 +97,43 @@ void load_Windows(Shogi* sh) {
                 sprite.setScale({ 0.25,0.25 });
                 window.draw(sprite);
 
+            }
+        }
+
+        const char senteorder[7] = { 'p','l','n','s','g','b','r' };
+        const char goteorder[7] = { 'P','L','N','S','G','B','R' };
+        for (int id = 0;id < 7;id++) {
+            if (sh->gotehand[id] > 0) {
+                int texid = Texture_Index(goteorder[id]);
+                if (texid >= 0) {
+                    sf::Sprite handSprite(texture[texid]);
+                    handSprite.setPosition({ 0.f,float(id * TILES_SIZE) });
+                    handSprite.setScale({ 0.25f,0.25f });
+                    window.draw(handSprite);
+
+                    sf::Text countText(font, 'x' + to_string(sh->gotehand[id]), 16);
+                    countText.setFillColor(sf::Color::White);
+                    countText.setPosition({ 42.f,float(id * TILES_SIZE + 45) });
+                    window.draw(countText);
+
+                    if (sh->sentehand[id] > 0) {
+                        int texid = Texture_Index(senteorder[id]);
+                        if (texid >= 0) {
+                            float rightX = float((MAX_TILES + 1) * TILES_SIZE);
+                            float rightY = float((id + 2) * TILES_SIZE);
+
+                            sf::Sprite handSprite(texture[texid]);
+                            handSprite.setPosition({ rightX,rightY });
+                            handSprite.setScale({ 0.25f,0.25f });
+                            window.draw(handSprite);
+
+                            sf::Text countText(font, "x" + to_string(sh->sentehand[id]), 16);
+                            countText.setFillColor(sf::Color::White);
+                            countText.setPosition({ rightX + 42.f,rightY + 45.f });
+                            window.draw(countText);
+                        }
+                    }
+                }
             }
         }
 

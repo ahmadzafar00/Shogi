@@ -92,6 +92,8 @@ bool validbishopmove(char piece, int r1, int c1, int r2, int c2) {
 	return ((dr != 0 && dc != 0) && (dr == dc || dr == -dc));
 }
 
+
+
 bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
 	if (r1 < 0 || r1 >= MAX_TILES || c1 < 0 || c1 >= MAX_TILES) return false;
 	if (r2 < 0 || r2 >= MAX_TILES || c2 < 0 || c2 >= MAX_TILES) return false;
@@ -142,6 +144,30 @@ bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
 	return false;
 }
 
+int gethandIndex(char piece) {
+	if (piece >= 'A' && piece <= 'Z') {
+		piece = piece - 'A' + 'a';
+	}
+	switch (piece) {
+	case 'p':
+		return 0;
+	case 'l':
+		return 1;
+	case 'n':
+		return 2;
+	case 's':
+		return 3;
+	case 'g':
+		return 4;
+	case 'b':
+		return 5;
+	case 'r':
+		return 6;
+	default: 
+		return -1;
+	}
+}
+
 void boardclick(Shogi* sh, int r, int c) {
 	if (r < 0 || r >= MAX_TILES || c < 0 || c >= MAX_TILES) return;
 	char selectedpiece = sh->BOARD[r][c];
@@ -160,6 +186,18 @@ void boardclick(Shogi* sh, int r, int c) {
 		return;
 	}
 	if (validmove(sh, sh->selectrow, sh->selectcol, r, c)) {
+		char capturedpiece = sh->BOARD[r][c];
+		if (capturedpiece != ' ') {
+			int id = gethandIndex(capturedpiece);
+			if (id != 1) {
+				if (sh->Current_Player == 'S') {
+					sh->sentehand[id]++;
+				}
+				else {
+					sh->gotehand[id]++;
+				}
+			}
+		}
 		sh->BOARD[r][c] = sh->BOARD[sh->selectrow][sh->selectcol];
 		sh->BOARD[sh->selectrow][sh->selectcol] = ' ';
 		sh->Current_Player = (sh->Current_Player == 'S') ? 'G' : 'S';
