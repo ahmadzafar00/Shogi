@@ -29,5 +29,8 @@ Contributer Hadi...
 Captured Pieces:
 - Captured Pieces are not displayed on either sides of the board one is for Sente and other is for Gote.
 
+Check for King:
+- Added check for King so that No other move will be made if the King is in a Check state.
+
 
 Contrubuter Hadi :3
