@@ -44,7 +44,7 @@ void load_Windows(Shogi* sh) {
     sf::RectangleShape square({ TILES_SIZE , TILES_SIZE });
     square.setOutlineThickness(-1.f);
 
-    sf::Font font("C:\\Windows\\Fonts\\arial.ttf");
+    sf::Font font("E:\\Hadi Folder\\PF Projects\\Shogi\\Font\\arial.ttf");
 
     while (window.isOpen()) {
 
