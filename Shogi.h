@@ -31,10 +31,32 @@ struct Shogi {
 
     int sentehand[7] = { 0 };
     int gotehand[7] = { 0 };
+
+    bool promoted[MAX_TILES][MAX_TILES];
 };
 
 bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2);
 void boardclick(Shogi* sh, int r, int c);
+bool saveGame(const Shogi* sh, const std::string& file);
+bool loadGame(Shogi* sh, const std::string& file);
+int gethandIndex(char piece);
+bool validkingmove(char piece, int r1, int c1, int r2, int c2);
+bool validrookmove(char piece, int r1, int c1, int r2, int c2);
+bool validbishopmove(char piece, int r1, int c1, int r2, int c2);
+bool pathclear(const Shogi* sh, int r1, int c1, int r2, int c2);
+bool promotedReach(const Shogi* sh, char piece, int r1, int c1, int r2, int c2);
+bool decidePromotion(const Shogi* sh, int r1, int c1, int r2, int c2);
+bool validgoldmove(char piece, int r1, int c1, int r2, int c2);
+bool senete(char ch);
+bool gote(char ch);
+void Initial_Board(Shogi* S);
+void showMenu();
+void load_Windows(Shogi* sh);
+void newGame();
+void loadSavedGame();
+void showHelp();
+int Promoted_Index(char ch);
+bool canPromote(char piece);
 using namespace std;
 
 
