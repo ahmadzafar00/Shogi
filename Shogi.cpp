@@ -2,10 +2,9 @@
 #include "Texture.cpp"
 #include <SFML/Graphics/RectangleShape.hpp>
 #include "Piece_Movement.cpp"
-#include "Saveload.cpp"
 #include "Promotion.cpp"
-void Initial_Board(Shogi* S);
-void load_Windows(Shogi* sh);
+#include "Saveload.cpp"
+#include "drop.cpp"
 
 
 
@@ -42,7 +41,7 @@ void load_Windows(Shogi* sh) {
     square.setOutlineThickness(-1.f);
 
     sf::Font font("Font//arial.ttf");
-
+    checkGameOver(sh);
     while (window.isOpen()) {
 
         while (const optional event = window.pollEvent()) {
@@ -53,7 +52,10 @@ void load_Windows(Shogi* sh) {
                     window.close();
                 }
                 if (key->code == sf::Keyboard::Key::S) {
-                    cout << (saveGame(sh, "save.txt") ? "Game saved.\n" : "Save failed.\n");
+                    saveNewGame(sh);
+                }
+                if (key->code == sf::Keyboard::Key::C) {
+                    runCommand(sh);
                 }
             }
 
@@ -61,9 +63,9 @@ void load_Windows(Shogi* sh) {
 
                 if (key->button == sf::Mouse::Button::Left) {
 
-                    int x1 = (key->position.x / TILES_SIZE) - 1;
-                    int y1 = key->position.y / TILES_SIZE;
-                    Check_IF_Piece_Player(sh, y1, x1);
+                    int column = int(key->position.x / TILES_SIZE);
+                    int row = int(key->position.y / TILES_SIZE);
+                    handleClick(sh, row, column);
 
                 }
             }
@@ -112,6 +114,7 @@ void load_Windows(Shogi* sh) {
             }
         }
         draw_moves(window, sh);
+        draw_hands(window, sh, font);
         window.display();
     }
 }

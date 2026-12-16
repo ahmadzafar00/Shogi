@@ -1,6 +1,10 @@
+#pragma once
 #include <fstream>
+#include <string>
 #include "Shogi.h"
 using namespace std;
+
+const int MAX_SAVES = 100;
 
 bool saveGame(const Shogi* sh, const string& file) {
     ofstream out(file);
@@ -77,7 +81,24 @@ bool loadGame(Shogi* sh, const string& file) {
     return true;
 }
 
-const string SAVE_FILE = "save.txt";
+string saveName(int id) {
+    return "save_" + to_string(id) + ".txt";
+}
+
+bool saveExists(int id) {
+    ifstream in(saveName(id));
+    return in.good();
+}
+
+void saveNewGame(const Shogi* sh) {
+    for (int id = 1; id <= MAX_SAVES; id++) {
+        if (saveExists(id)) continue;
+        if (saveGame(sh, saveName(id))) cout << "Game saved with ID " << id << endl;
+        else cout << "Save failed.\n";
+        return;
+    }
+    cout << "Save limit reached. Delete an old save.\n";
+}
 
 void showMenu() {
     cout << "\n=== SHOGI ===\n"
@@ -91,6 +112,7 @@ void showMenu() {
 void showHelp() {
     cout << "\nClick your piece, then a highlighted square.\n"
          << "S   : save game\n"
+         << "C   : type a command (drop, save, resign, help)\n"
          << "Esc : close the board and return to the menu\n";
 }
 
@@ -102,11 +124,29 @@ void newGame() {
 }
 
 void loadSavedGame() {
+    bool found = false;
+    cout << "Saved IDs: ";
+    for (int id = 1; id <= MAX_SAVES; id++) {
+        if (saveExists(id)) {
+            cout << id << " ";
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "none\n";
+        return;
+    }
+
+    string input;
+    cout << "\nEnter ID: ";
+    if (!getline(cin, input)) return;
+
+    if (input.empty() || input.size() > 3 || input.find_first_not_of("0123456789") != string::npos) {
+        cout << "Invalid ID.\n";
+        return;
+    }
+
     Shogi shogi = {};
-    if (loadGame(&shogi, SAVE_FILE)) {
-        load_Windows(&shogi);
-    }
-    else {
-        cout << "No save file, or the file is invalid.\n";
-    }
+    if (loadGame(&shogi, saveName(stoi(input)))) load_Windows(&shogi);
+    else cout << "Save not found, or the file is invalid.\n";
 }

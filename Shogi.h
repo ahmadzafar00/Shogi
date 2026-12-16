@@ -24,7 +24,6 @@ struct Shogi {
     char Current_Player = 'S';
     int score1 = 0;
     int score2 = 0;
-    bool over = false;
     bool selectel = false;
     int selectrow = -1;
     int selectcol = -1;
@@ -33,6 +32,9 @@ struct Shogi {
     int gotehand[7] = { 0 };
 
     bool promoted[MAX_TILES][MAX_TILES];
+
+    int selecthand;
+    bool gameover;
 };
 
 bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2);
@@ -47,6 +49,13 @@ bool pathclear(const Shogi* sh, int r1, int c1, int r2, int c2);
 bool promotedReach(const Shogi* sh, char piece, int r1, int c1, int r2, int c2);
 bool decidePromotion(const Shogi* sh, int r1, int c1, int r2, int c2);
 bool validgoldmove(char piece, int r1, int c1, int r2, int c2);
+void draw_hands(sf::RenderWindow& window, const Shogi* sh, const sf::Font& font);
+bool currentplayer(char player,char piece);
+bool kingincheck(const Shogi* sh, char player);
+void Initial_Board(Shogi* S);
+void load_Windows(Shogi* sh);
+void endTurn(Shogi* sh);
+void Check_IF_Piece_Player(Shogi* s, int r, int c);
 bool senete(char ch);
 bool gote(char ch);
 void Initial_Board(Shogi* S);
@@ -57,6 +66,7 @@ void loadSavedGame();
 void showHelp();
 int Promoted_Index(char ch);
 bool canPromote(char piece);
+bool mustPromote(char piece, int row);
 using namespace std;
 
 

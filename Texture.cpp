@@ -1,3 +1,4 @@
+#pragma once
 #include "Shogi.h"
 sf::Texture texture[30];
 

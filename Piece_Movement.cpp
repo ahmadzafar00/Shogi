@@ -216,11 +216,7 @@ bool validmove(const Shogi* sh, int r1, int c1, int r2, int c2) {
 	temp.promoted[r1][c1] = false;
 	temp.BOARD[r2][c2] = temp.BOARD[r1][c1];
 	temp.BOARD[r1][c1] = ' ';
-	if (kingincheck(&temp, sh->Current_Player)) {
-		cout << "King is in check (Learn to play dumbahh)" << endl;
-		return false;
-	}
-	return true;
+	return !kingincheck(&temp, sh->Current_Player);
 }
 
 void boardclick(Shogi* sh, int r, int c) {
@@ -253,15 +249,14 @@ void boardclick(Shogi* sh, int r, int c) {
 					sh->gotehand[id]++;
 				}
 			}
-		}
+				}
 		bool promote = decidePromotion(sh, sh->selectrow, sh->selectcol, r, c);
 		sh->BOARD[r][c] = sh->BOARD[sh->selectrow][sh->selectcol];
 		sh->BOARD[sh->selectrow][sh->selectcol] = ' ';
 		sh->promoted[r][c] = promote;
 		sh->promoted[sh->selectrow][sh->selectcol] = false;
-		sh->Current_Player = (sh->Current_Player == 'S') ? 'G' : 'S';
 		cout << "Piece moved to " << r << " , " << c << endl;
-		cout << "Next turn is " << sh->Current_Player << endl;
+		endTurn(sh);
 	}
 	else {
 		cout << "Boink You made a wrong move" << endl;
